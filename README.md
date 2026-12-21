@@ -249,6 +249,13 @@ Markierungen anklicken und von dort die Route öffnen. Wie beim Kartenbild kommt
   sind die Namen in den Sprechblasen — es lohnt sich, sie auszufüllen.
 * **Kartenstile:** Die acht Stile gibt es auch für die bewegliche Karte, in denselben
   Farbstimmungen wie die Bilder.
+* **Lage der Zoom-Knöpfe** (seit 1.4): oben rechts (Vorgabe), oben links, unten rechts oder
+  unten links. Unten ist richtig, wenn oben etwas über der Karte liegt.
+* **Kopfzeile über der Karte ausgleichen** (seit 1.4): Für Karten ganz oben auf der Seite, über
+  die eine Kopfzeile ragt. Der Browser misst, wie viel vom oberen Rand verdeckt ist (an drei
+  Stellen der Breite, bis überall die Karte zuoberst liegt), und rückt die Kartenmitte samt
+  Markierung in den sichtbaren Teil; bei jeder Änderung der Fenstergröße neu. Das Kartenbild
+  davor bleibt unverändert.
 
 ### Orte auf der Seite mit der Karte verknüpfen
 

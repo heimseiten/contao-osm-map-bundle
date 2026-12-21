@@ -142,3 +142,17 @@ $GLOBALS['TL_LANG']['tl_content']['osmOrtLinkTypen'] = [
     'karte_osm' => 'Open in OpenStreetMap',
     'keiner' => 'no link',
 ];
+$GLOBALS['TL_LANG']['tl_content']['osmBedienung'] = [
+    'Position of the zoom buttons',
+    'Where the + and − buttons are placed on the interactive map. If something covers the top of the map (such as a header), choose a bottom position.',
+];
+$GLOBALS['TL_LANG']['tl_content']['osmBedienungLagen'] = [
+    'top-right' => 'top right (default)',
+    'top-left' => 'top left',
+    'bottom-right' => 'bottom right',
+    'bottom-left' => 'bottom left',
+];
+$GLOBALS['TL_LANG']['tl_content']['osmKopfAusgleich'] = [
+    'Compensate for a header covering the map',
+    'For maps at the very top of the page that the header overlaps: the centre of the interactive map moves into the visible part. The browser measures how much is covered, for every screen width.',
+];

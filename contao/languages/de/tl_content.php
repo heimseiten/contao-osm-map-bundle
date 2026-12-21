@@ -142,3 +142,17 @@ $GLOBALS['TL_LANG']['tl_content']['osmOrtLinkTypen'] = [
     'karte_osm' => 'In OpenStreetMap öffnen',
     'keiner' => 'kein Link',
 ];
+$GLOBALS['TL_LANG']['tl_content']['osmBedienung'] = [
+    'Lage der Zoom-Knöpfe',
+    'Wo die Knöpfe + und − auf der beweglichen Karte stehen. Liegt oben etwas über der Karte (etwa eine Kopfzeile), unten wählen.',
+];
+$GLOBALS['TL_LANG']['tl_content']['osmBedienungLagen'] = [
+    'top-right' => 'oben rechts (Vorgabe)',
+    'top-left' => 'oben links',
+    'bottom-right' => 'unten rechts',
+    'bottom-left' => 'unten links',
+];
+$GLOBALS['TL_LANG']['tl_content']['osmKopfAusgleich'] = [
+    'Kopfzeile über der Karte ausgleichen',
+    'Für Karten ganz oben auf der Seite, über denen die Kopfzeile liegt: Die Mitte der beweglichen Karte rückt in den sichtbaren Teil. Wie viel verdeckt ist, misst der Browser selbst, passend zu jeder Bildschirmbreite.',
+];

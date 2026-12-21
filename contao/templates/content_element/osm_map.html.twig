@@ -65,12 +65,12 @@
    später geladen werden. #}
 {% block style %}
     {% add "osm_map_css" to stylesheets %}
-        <link rel="stylesheet" href="{{ asset("osm-map.css", "heimseiten_contao_osm_map") }}">
+        <link rel="stylesheet" href="{{ asset("osm-map.css", "heimseiten_contao_osm_map") }}?v={{ osm_version|default('') }}">
     {% endadd %}
     {# Bewegliche Karte: Das Skript lädt MapLibre erst, wenn eine Karte ins Bild kommt. #}
     {% if interaktiv|default(null) %}
         {% add "osm_map_interaktiv_js" to body %}
-            <script type="module" src="{{ asset("osm-map-interaktiv.js", "heimseiten_contao_osm_map") }}"></script>
+            <script type="module" src="{{ asset("osm-map-interaktiv.js", "heimseiten_contao_osm_map") }}?v={{ osm_version|default('') }}"></script>
         {% endadd %}
     {% endif %}
 {% endblock %}

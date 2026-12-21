@@ -42,7 +42,7 @@ $GLOBALS['TL_DCA']['tl_content']['palettes']['__selector__'][] = 'osmMobil';
 $GLOBALS['TL_DCA']['tl_content']['subpalettes']['osmMobil'] = 'osmWidthMobil,osmHeightMobil,osmMobilBis,osmSizeMobil';
 // Bewegliche Karte: Kartendaten entstehen beim Speichern als PMTiles-Datei im Dateimanager.
 $GLOBALS['TL_DCA']['tl_content']['palettes']['__selector__'][] = 'osmInteraktiv';
-$GLOBALS['TL_DCA']['tl_content']['subpalettes']['osmInteraktiv'] = 'osmOrtLink';
+$GLOBALS['TL_DCA']['tl_content']['subpalettes']['osmInteraktiv'] = 'osmOrtLink,osmBedienung,osmKopfAusgleich';
 
 $felder = [
     /*
@@ -207,6 +207,23 @@ $felder = [
         'reference' => &$GLOBALS['TL_LANG']['tl_content']['osmOrtLinkTypen'],
         'eval' => ['tl_class' => 'w50', 'includeBlankOption' => false],
         'sql' => "varchar(16) NOT NULL default '".MapLinks::ROUTE_GOOGLE."'",
+    ],
+    // Lage der Knöpfe + und − (bewegliche Karte)
+    'osmBedienung' => [
+        'inputType' => 'select',
+        'exclude' => true,
+        'default' => 'top-right',
+        'options' => ['top-right', 'top-left', 'bottom-right', 'bottom-left'],
+        'reference' => &$GLOBALS['TL_LANG']['tl_content']['osmBedienungLagen'],
+        'eval' => ['tl_class' => 'w50'],
+        'sql' => "varchar(16) NOT NULL default 'top-right'",
+    ],
+    // Liegt die Kopfzeile der Seite über dem oberen Kartenrand, rückt die Kartenmitte in den sichtbaren Teil.
+    'osmKopfAusgleich' => [
+        'inputType' => 'checkbox',
+        'exclude' => true,
+        'eval' => ['tl_class' => 'w50 m12'],
+        'sql' => "char(1) NOT NULL default ''",
     ],
     'osmLinkTyp' => [
         'inputType' => 'select',

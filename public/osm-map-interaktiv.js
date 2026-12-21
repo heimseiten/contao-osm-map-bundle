@@ -200,7 +200,24 @@ function einrichten(wurzel) {
         }
 
         karte = new start.Map(optionen);
-        karte.addControl(new start.NavigationControl({ showCompass: false }), 'top-right');
+        karte.addControl(new start.NavigationControl({ showCompass: false }), cfg.bedienung || 'top-right');
+
+        // Kopfzeile über der Karte: verdeckte Höhe messen und die Kartenmitte darunter rücken.
+        if (cfg.kopfAusgleich) {
+            const ausgleichen = () => {
+                const verdeckt = verdeckteHoehe(wurzel);
+
+                if (null !== verdeckt && verdeckt !== karte.getPadding().top) {
+                    karte.setPadding({ top: verdeckt, bottom: 0, left: 0, right: 0 });
+                }
+            };
+            ausgleichen();
+            let warte;
+            window.addEventListener('resize', () => {
+                clearTimeout(warte);
+                warte = setTimeout(ausgleichen, 200);
+            });
+        }
         karte.on('error', (e) => {
             if (!wurzel.classList.contains('osm-map--bereit')) {
                 console.warn('Bewegliche Karte nicht verfügbar, es bleibt beim Kartenbild.', e.error);
@@ -264,6 +281,33 @@ function einrichten(wurzel) {
     } else {
         laden().catch(() => {});
     }
+}
+
+/**
+ * Wie viele Pixel am oberen Rand der Karte liegt etwas anderes darüber (etwa eine Kopfzeile)?
+ * Gemessen an drei Stellen der Breite, von oben nach unten, bis überall die Karte selbst
+ * zuoberst liegt. null = nicht messbar, weil der obere Kartenrand nicht im Bild ist.
+ */
+function verdeckteHoehe(wurzel) {
+    const r = wurzel.getBoundingClientRect();
+
+    // Ragt die Karte über den Seitenanfang hinaus (Theme zieht sie unter die Kopfzeile), ist
+    // dieser Teil nie zu sehen und zählt als verdeckt. Ist dagegen nur weggescrollt, lässt sich
+    // nichts messen.
+    if (r.top >= window.innerHeight || r.width <= 0 || (r.top < 0 && window.scrollY > 0)) {
+        return null;
+    }
+
+    const grenze = Math.min(r.bottom, window.innerHeight, r.top + r.height * 0.6);
+    const xs = [0.25, 0.5, 0.75].map((a) => r.left + r.width * a);
+
+    for (let y = Math.max(r.top, 0) + 1; y < grenze; y += 4) {
+        if (xs.every((x) => wurzel.contains(document.elementFromPoint(x, y)))) {
+            return Math.max(0, Math.round(y - 1 - r.top));
+        }
+    }
+
+    return Math.round(grenze - r.top);
 }
 
 if (!navigator.connection?.saveData) {

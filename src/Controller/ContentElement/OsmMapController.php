@@ -53,6 +53,10 @@ class OsmMapController extends AbstractContentElementController
 
     protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
     {
+        // Contao lässt /bundles/ ein Jahr zwischenspeichern: Ohne Kennung bekämen Besucher nach
+        // einem Update weiter das alte Skript. Die Kennung folgt dem Stand der beiden Dateien.
+        $template->set('osm_version', self::dateiStand());
+
         if (!$model->osmImage) {
             // Noch kein Bild: im Frontend nichts ausgeben, im Vorschaumodus einen Hinweis.
             $template->set('bild', null);
@@ -187,7 +191,20 @@ class OsmMapController extends AbstractContentElementController
             'detailAb' => MapBuilder::DETAIL_AB,
             'linkText' => $texte['links'][$linkTyp] ?? '',
             'texte' => array_diff_key($texte, ['links' => true]),
+            'bedienung' => \in_array((string) $model->osmBedienung, ['top-right', 'top-left', 'bottom-right', 'bottom-left'], true) ? (string) $model->osmBedienung : 'top-right',
+            'kopfAusgleich' => (bool) $model->osmKopfAusgleich,
         ];
+    }
+
+    private static function dateiStand(): string
+    {
+        $stand = '';
+
+        foreach (['osm-map.css', 'osm-map-interaktiv.js'] as $datei) {
+            $stand .= (string) @filemtime(__DIR__.'/../../../public/'.$datei).(string) @filesize(__DIR__.'/../../../public/'.$datei);
+        }
+
+        return substr(md5($stand), 0, 8);
     }
 
     /**
