@@ -19,8 +19,10 @@ use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Image\Studio\Studio;
 use Contao\CoreBundle\Twig\FragmentTemplate;
+use Contao\CoreBundle\Util\LocaleUtil;
 use Contao\FilesModel;
 use Contao\StringUtil;
+use Contao\System;
 use Heimseiten\ContaoOsmMapBundle\Service\MapBuilder;
 use Heimseiten\ContaoOsmMapBundle\Service\MapLinks;
 use Symfony\Component\Asset\Packages;
@@ -111,7 +113,7 @@ class OsmMapController extends AbstractContentElementController
         $template->set('link_titel', $this->linkTitel($model, $bildZiel));
         $template->set('anschrift', (string) ($haupt['anzeigename'] ?? ''));
 
-        $template->set('interaktiv', $this->interaktiv($model, $positionen, $zoom));
+        $template->set('interaktiv', $this->interaktiv($model, $positionen, $zoom, $request));
 
         // Der Balken über dem unteren Bildrand: Text mit einzeln verlinkten Wörtern.
         $template->set('balken', $this->overlayTextParser->zerlegen(
@@ -129,7 +131,7 @@ class OsmMapController extends AbstractContentElementController
      *
      * @param list<array{lat: float, lon: float, label?: string, anzeigename?: string}> $positionen
      */
-    private function interaktiv(ContentModel $model, array $positionen, int $zoom): array|null
+    private function interaktiv(ContentModel $model, array $positionen, int $zoom, Request $request): array|null
     {
         if (!$model->osmInteraktiv || !$model->osmKartendaten || !$positionen) {
             return null;
@@ -141,6 +143,11 @@ class OsmMapController extends AbstractContentElementController
             return null;
         }
 
+        // Texte in der Sprache der Seite. Das Element wird als Fragment erzeugt; ohne
+        // ausdrückliche Sprache lädt Contao dort die Sprache des Browsers („Directions with
+        // Google Maps“ auf einer deutschen Seite, wenn der Browser Englisch meldet).
+        $sprache = $this->getPageModel()?->language ?: $request->getLocale();
+        System::loadLanguageFile('default', LocaleUtil::formatAsLocale((string) $sprache));
         $texte = $GLOBALS['TL_LANG']['MSC']['osmInteraktiv'] ?? [];
         $linkTyp = (string) ($model->osmOrtLink ?: MapLinks::ROUTE_GOOGLE);
         $zeilen = StringUtil::deserialize($model->osmPoints, true);
